@@ -1,0 +1,167 @@
+# Pages CMS configuration — defines the editing forms for the O’Brien Lab website.
+# Only managers (GitHub users with access to the repository) can change this file.
+
+media:
+  input: images
+  output: /images
+  extensions: [jpg, jpeg, png, webp, svg]
+  rename: safe
+  maxsize: 2MB
+
+content:
+  - name: news
+    label: News
+    type: file
+    path: content/news.json
+    fields:
+      - name: posts
+        label: News posts (shown newest first by date)
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: date }
+          - name: category
+            label: Category
+            type: select
+            options:
+              values: [Conference, Publication, Team, Grant / Award, Event, Outreach]
+          - { name: title, label: Headline, type: string }
+          - { name: summary, label: One-line summary, type: text }
+          - { name: details, label: Extra details (optional, News page only), type: text }
+          - { name: image, label: Photo (optional — consent from everyone pictured), type: image }
+          - { name: image_alt, label: Photo description for screen readers, type: string }
+
+  - name: team
+    label: Team
+    type: file
+    path: content/team.json
+    fields:
+      - { name: intro, label: Page introduction, type: text }
+      - name: pi
+        label: Principal Investigator
+        type: object
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: bio, label: Short biography, type: text }
+          - { name: photo, label: Photo (square), type: image }
+          - { name: photo_alt, label: Photo description, type: string }
+          - { name: email, label: Email, type: string }
+          - { name: orcid, label: ORCID link (https://orcid.org/...), type: string }
+          - { name: profile_url, label: University profile link, type: string }
+      - name: members
+        label: Current team (in order of seniority)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role, label: Role, type: string }
+          - { name: bio, label: One-line description, type: text }
+          - { name: photo, label: Photo (square), type: image }
+          - { name: photo_alt, label: Photo description, type: string }
+      - { name: group_photo, label: Group photo (optional), type: image }
+      - { name: group_photo_alt, label: Group photo description, type: string }
+      - { name: group_caption, label: Group photo caption, type: string }
+      - name: alumni
+        label: Lab alumni (section hidden while empty)
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name, type: string }
+          - { name: role_years, label: Role in lab and years, type: string }
+          - { name: now, label: Current position and institution, type: string }
+
+  - name: publications
+    label: Publications
+    type: file
+    path: content/publications.json
+    fields:
+      - name: papers
+        label: Papers (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: year, label: Year, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: authors, label: Authors, type: string }
+          - { name: journal, label: Journal, type: string }
+          - { name: summary, label: One-line key finding (optional), type: text }
+          - { name: link, label: Link (https://doi.org/...), type: string }
+          - { name: show_on_home, label: Show on Home page, type: boolean }
+      - { name: scholar_url, label: Google Scholar profile link, type: string }
+      - { name: pubmed_url, label: PubMed search link, type: string }
+
+  - name: research
+    label: Research
+    type: file
+    path: content/research.json
+    fields:
+      - { name: intro, label: Page introduction, type: text }
+      - name: projects
+        label: Projects
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: status, label: Status (e.g. Ongoing), type: string }
+          - { name: summary, label: One-line summary, type: text }
+          - { name: methods, label: Methods (two to four), type: string, list: true }
+          - { name: image, label: Image or diagram (4:3), type: image }
+          - { name: image_alt, label: Image description, type: string }
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    fields:
+      - { name: eyebrow, label: Small heading above title, type: string }
+      - { name: headline, label: Lab headline, type: string }
+      - { name: intro, label: One-sentence introduction, type: text }
+      - { name: hero_image, label: Main image (wide), type: image }
+      - { name: hero_alt, label: Main image description for screen readers, type: string }
+      - { name: hero_caption, label: Main image caption, type: string }
+
+  - name: know-more
+    label: Know More page
+    type: file
+    path: content/know-more.json
+    fields:
+      - { name: facilities_title, label: Facilities heading, type: string }
+      - { name: facilities_text, label: Facilities description (no room numbers or containment details), type: text }
+      - name: collaborators
+        label: Collaborators
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Name or institution, type: string }
+          - { name: description, label: Nature of the collaboration, type: string }
+          - { name: url, label: Website link (optional), type: string }
+      - { name: vacancies, label: Open positions, type: text }
+      - { name: postdoc, label: Guidance for postdocs, type: text }
+      - { name: phd, label: Guidance for PhD candidates, type: text }
+      - { name: students, label: Guidance for MSc and BSc students, type: text }
+
+  - name: funding
+    label: Funding
+    type: file
+    path: content/funding.json
+    fields:
+      - name: funders
+        label: Funders
+        type: object
+        list: true
+        fields:
+          - { name: name, label: Funder name, type: string }
+          - { name: logo, label: Official logo (SVG or PNG), type: image }
+          - { name: reference, label: Grant name and reference, type: string }
+
+  - name: contact
+    label: Contact details
+    type: file
+    path: content/contact.json
+    fields:
+      - { name: email, label: Lab email, type: string }
+      - { name: prospective, label: What prospective students and postdocs should include, type: text }
+      - { name: directions, label: Directions to campus, type: text }
+      - { name: privacy_url, label: Privacy notice link, type: string }
+      - { name: accessibility_url, label: Accessibility statement link, type: string }
