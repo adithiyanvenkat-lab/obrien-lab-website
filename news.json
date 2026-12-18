@@ -1,0 +1,22 @@
+{
+  "posts": [
+    {
+      "date": "2026-12-01",
+      "category": "Conference",
+      "title": "The O’Brien Lab at BSI Congress 2026!",
+      "summary": "The O’Brien Lab attended the British Society for Immunology Congress at SEC Glasgow (30 November – 3 December 2026), in the society’s 70th anniversary year.",
+      "details": "",
+      "image": "images/bsi-2026.jpg",
+      "image_alt": "O’Brien Lab members at BSI Congress 2026, Glasgow"
+    },
+    {
+      "date": "",
+      "category": "Event",
+      "title": "Wider CNPI Christmas celebrations!",
+      "summary": "",
+      "details": "",
+      "image": "",
+      "image_alt": ""
+    }
+  ]
+}
