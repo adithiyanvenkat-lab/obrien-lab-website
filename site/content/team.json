@@ -1,0 +1,33 @@
+{
+  "intro": "The researchers, technical staff and students of The O’Brien Lab.",
+  "pi": {
+    "name": "Dr Marie Yang O’Brien",
+    "title": "Principal Investigator",
+    "bio": "",
+    "photo": "",
+    "photo_alt": "",
+    "email": "",
+    "orcid": "",
+    "profile_url": ""
+  },
+  "members": [
+    {
+      "name": "Adi Venkat",
+      "role": "Senior Technician",
+      "bio": "",
+      "photo": "",
+      "photo_alt": ""
+    },
+    {
+      "name": "Dr Ana Farias",
+      "role": "Research Fellow",
+      "bio": "",
+      "photo": "",
+      "photo_alt": ""
+    }
+  ],
+  "group_photo": "",
+  "group_photo_alt": "",
+  "group_caption": "",
+  "alumni": []
+}
