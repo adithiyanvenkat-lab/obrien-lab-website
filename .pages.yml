@@ -2,7 +2,7 @@
 # Only managers (GitHub users with access to the repository) can change this file.
 
 media:
-  input: images
+  input: site/images
   output: /images
   extensions: [jpg, jpeg, png, webp, svg]
   rename: safe
@@ -12,7 +12,7 @@ content:
   - name: news
     label: News
     type: file
-    path: content/news.json
+    path: site/content/news.json
     fields:
       - name: posts
         label: News posts (shown newest first by date)
@@ -34,7 +34,7 @@ content:
   - name: team
     label: Team
     type: file
-    path: content/team.json
+    path: site/content/team.json
     fields:
       - { name: intro, label: Page introduction, type: text }
       - name: pi
@@ -74,7 +74,7 @@ content:
   - name: publications
     label: Publications
     type: file
-    path: content/publications.json
+    path: site/content/publications.json
     fields:
       - name: papers
         label: Papers (newest first)
@@ -94,7 +94,7 @@ content:
   - name: research
     label: Research
     type: file
-    path: content/research.json
+    path: site/content/research.json
     fields:
       - { name: intro, label: Page introduction, type: text }
       - name: projects
@@ -112,7 +112,7 @@ content:
   - name: home
     label: Home page
     type: file
-    path: content/home.json
+    path: site/content/home.json
     fields:
       - { name: eyebrow, label: Small heading above title, type: string }
       - { name: headline, label: Lab headline, type: string }
@@ -124,7 +124,7 @@ content:
   - name: know-more
     label: Know More page
     type: file
-    path: content/know-more.json
+    path: site/content/know-more.json
     fields:
       - { name: facilities_title, label: Facilities heading, type: string }
       - { name: facilities_text, label: Facilities description (no room numbers or containment details), type: text }
@@ -144,7 +144,7 @@ content:
   - name: funding
     label: Funding
     type: file
-    path: content/funding.json
+    path: site/content/funding.json
     fields:
       - name: funders
         label: Funders
@@ -158,7 +158,7 @@ content:
   - name: contact
     label: Contact details
     type: file
-    path: content/contact.json
+    path: site/content/contact.json
     fields:
       - { name: email, label: Lab email, type: string }
       - { name: prospective, label: What prospective students and postdocs should include, type: text }
